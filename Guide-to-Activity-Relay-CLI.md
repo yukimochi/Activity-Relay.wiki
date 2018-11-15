@@ -159,3 +159,113 @@ OPTIONS:
       $ sudo docker-compose exec server ar-cli follow-request reject -d mastodon.test.yukimochi.io
       Reject Follow request : mastodon.test.yukimochi.io
       ```
+
+### domain コマンド
+
+domain コマンドでは、登録されているインスタンスの管理、特定ドメインの制限・自動での承認棄却の設定を行います。
+
+```bash
+$ sudo docker-compose exec server ar-cli domain -h
+NAME:
+   Activity Relay Extarnal CLI domain - Management domains
+
+USAGE:
+   Activity Relay Extarnal CLI domain command [command options] [arguments...]
+
+COMMANDS:
+     list  List {subscribed,limited,blocked} domains
+     set   set domain type [limited,blocked]
+
+OPTIONS:
+   --help, -h  show help
+```
+
+ - `domain list` 現在の登録・制限・禁止インスタンスを表示します。
+
+   ```bash
+   $ sudo docker-compose exec server ar-cli domain list -h
+   NAME:
+      Activity Relay Extarnal CLI domain list - List {subscribed,limited,blocked} domains
+   
+   USAGE:
+      Activity Relay Extarnal CLI domain list [command options] [arguments...]
+   
+   OPTIONS:
+      --type value, -t value  Domain type [subscribed,limited,blocked] (default: "subscribed")
+   ```
+
+    - 登録インスタンスを表示する
+
+      ```bash
+      $ sudo docker-compose exec server ar-cli domain list -t subscribed
+       - Subscribed domain :
+      mastodon.test.yukimochi.io
+      
+      Total : 1
+      ```
+
+    - 制限インスタンスを表示する
+
+      ```bash
+      $ sudo docker-compose exec server ar-cli domain list -t limited
+       - Limited domain :
+      limited.test.yukimochi.io
+      
+      Total : 1
+      ```
+
+    - 自動承認棄却インスタンスを表示する
+
+      ```bash
+      $ sudo docker-compose exec server ar-cli domain list -t blocked
+       - Blocked domain :
+      blocked.test.yukimochi.io
+      
+      Total : 1
+      ```
+
+ - `domain set` 制限・禁止インスタンスを登録します。
+
+   ※ これらの設定は、すでに登録されているかにかかわらず登録できます。また、禁止インスタンスの設定は、すでに登録されているインスタンスに影響しません。
+
+   ```bash
+   $ sudo docker-compose exec server ar-cli domain set -h
+   NAME:
+      Activity Relay Extarnal CLI domain set - set domain type [limited,blocked]
+   
+   USAGE:
+      Activity Relay Extarnal CLI domain set [command options] [arguments...]
+   
+   OPTIONS:
+      --type value, -t value    Domain type [limited,blocked]
+      --domain value, -d value  Registrate domain
+      --undo, -u                Undo registrate
+   ```
+
+    - `limited.test.yukimochi.io` を制限インスタンスに設定する
+
+      ```bash
+      $ sudo docker-compose exec server ar-cli domain set -t limited -d limited.test.yukimochi.io
+      Set [limited.test.yukimochi.io] as Limited domain.
+      ```
+
+    - `blocked.test.yukimochi.io` を自動承認棄却インスタンスに設定する
+
+      ```bash
+      $ sudo docker-compose exec server ar-cli domain set -t blocked -d blocked.test.yukimochi.io
+      Set [blocked.test.yukimochi.io] as Blocked domain.
+      ```
+
+    - `limited.test.yukimochi.io` を制限インスタンスから解除する
+
+      ```bash
+      $ sudo docker-compose exec server ar-cli domain set -t limited -d limited.test.yukimochi.io -u
+      Unset [limited.test.yukimochi.io] as Limited domain.
+      ```
+
+    - `blocked.test.yukimochi.io` を自動承認棄却インスタンスから解除する
+
+      ```bash
+      $ sudo docker-compose exec server ar-cli domain set -t blocked -d blocked.test.yukimochi.io -u
+      Unset [blocked.test.yukimochi.io] as Blocked domain.
+      ```
