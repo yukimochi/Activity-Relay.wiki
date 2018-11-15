@@ -125,4 +125,4 @@ worker_1  | INFO: 2018/11/15 13:57:19 redis.go:101 [*] Waiting for messages. To 
 
 ## 次の手順
 
- - リレーの設定をカスタマイズする
+ - [リレーの設定をカスタマイズする](./Guide-to-Activity-Relay-CLI)
