@@ -11,7 +11,7 @@
 
 ## 導入
 
-[Docker によるインストール](../Install-Activity-Relay-in-Your-Server-(with-Docker))
+[Docker によるインストール](./Install-Activity-Relay-in-Your-Server-(with-Docker))
 
 ## 運用
 
