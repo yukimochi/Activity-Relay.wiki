@@ -1,0 +1,161 @@
+# Activity Relay Server
+
+## Activity-Relay CLI の利用
+
+リレーの設定をカスタマイズするために Activity-Relay CLI が利用できます。
+Docker Compose で運用されている場合、以下のようにして実行します。
+
+```bash
+$ sudo docker-compose exec server ar-cli -h
+NAME:
+   Activity Relay Extarnal CLI - Control Relay configration
+
+USAGE:
+   ar-cli [global options] command [command options] [arguments...]
+
+VERSION:
+   0.0.2
+
+COMMANDS:
+     domain          Management domains
+     config          Management relay config
+     follow-request  Management follow-request
+     help, h         Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --help, -h     show help
+   --version, -v  print the version
+```
+
+### config コマンド
+
+config コマンドでは、リレーの投稿転送・フォローリクエストに関する挙動を設定します。
+
+```bash
+$ sudo docker-compose exec server ar-cli config -h
+NAME:
+   Activity Relay Extarnal CLI config - Management relay config
+
+USAGE:
+   Activity Relay Extarnal CLI config command [command options] [arguments...]
+
+COMMANDS:
+     show             Show all relay configrations
+     service-block    Enable blocking for service-type actor
+     manually-accept  Enable Manually accept follow-request
+
+OPTIONS:
+   --help, -h  show help
+```
+
+ - `config show` 現在の設定を表示します。
+   ```bash
+   $ sudo docker-compose exec server ar-cli config show
+   Blocking for service-type actor :  true
+   Manually accept follow-request :  false
+   ```
+
+ - `service-block` - Service タイプの Actor の投稿を転送しないようにします。（所謂、 BOT ブロック）
+
+   ```bash
+   $ sudo docker-compose exec server ar-cli config service-block -h
+   NAME:
+      Activity Relay Extarnal CLI config service-block - Enable blocking for service-type actor
+   
+   USAGE:
+      Activity Relay Extarnal CLI config service-block [command options] [arguments...]
+   
+   OPTIONS:
+      --undo, -u  Undo block
+   ```
+   - 有効化 - `ar-cli config service-block`
+   - 無効化 - `ar-cli config service-block -u`
+
+ - `manually-accept` - リレーへの参加リクエストに自動承認しないようになります。（所謂、鍵アカウント）
+   
+   `ar-cli follow-request` コマンドでの承認が必要です。
+
+   ```bash
+   $ sudo docker-compose exec server ar-cli config manually-accept -h
+   NAME:
+      Activity Relay Extarnal CLI config manually-accept - Enable Manually accept follow-request
+   
+   USAGE:
+      Activity Relay Extarnal CLI config manually-accept [command options] [arguments...]
+   
+   OPTIONS:
+      --undo, -u  Undo block
+   ```
+   - 有効化 - `ar-cli config manually-accept`
+   - 無効化 - `ar-cli config manually-accept -u`
+
+   ※ 設定の適応には server の再起動が必要です。
+
+### follow-request コマンド
+
+follow-request コマンドでは、 `manually-accept` の有効時に登録リクエストへの承認か棄却を行います。
+
+```bash
+$ sudo docker-compose exec server ar-cli follow-request -h
+NAME:
+   Activity Relay Extarnal CLI follow-request - Management follow-request
+
+USAGE:
+   Activity Relay Extarnal CLI follow-request command [command options] [arguments...]
+
+COMMANDS:
+     show    Show all follow-request
+     reject  Reject follow-request
+     accept  Accept follow-request
+
+OPTIONS:
+   --help, -h  show help
+```
+
+ - `follow-request show` 現在の設定を表示します。
+
+   ```bash
+   $ sudo docker-compose exec server ar-cli follow-request show
+    - Follow request :
+   mastodon.test.yukimochi.io
+   ```
+
+ - `follow-request accept` フォローリクエストを承認します。
+   ```bash
+   $ sudo docker-compose exec server ar-cli follow-request accept -h
+   NAME:
+      Activity Relay Extarnal CLI follow-request accept - Accept follow-request
+   
+   USAGE:
+      Activity Relay Extarnal CLI follow-request accept [command options] [arguments...]
+   
+   OPTIONS:
+      --domain value, -d value  domain name
+   ```
+
+    - `mastodon.test.yukimochi.io` を承認する場合
+
+      ```bash
+      $ sudo docker-compose exec server ar-cli follow-request accept -d mastodon.test.yukimochi.io
+      Accept Follow request : mastodon.test.yukimochi.io
+      ```
+
+ - `follow-request reject` フォローリクエストを棄却します。
+   ```bash
+   $ sudo docker-compose exec server ar-cli follow-request reject -h
+   NAME:
+      Activity Relay Extarnal CLI follow-request reject - Reject follow-request
+   
+   USAGE:
+      Activity Relay Extarnal CLI follow-request reject [command options] [arguments...]
+   
+   OPTIONS:
+      --domain value, -d value  domain name
+   ```
+
+    - `mastodon.test.yukimochi.io` を棄却する場合
+
+      ```bash
+      $ sudo docker-compose exec server ar-cli follow-request reject -d mastodon.test.yukimochi.io
+      Reject Follow request : mastodon.test.yukimochi.io
+      ```
