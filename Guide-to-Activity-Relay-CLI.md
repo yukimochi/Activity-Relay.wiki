@@ -43,6 +43,7 @@ COMMANDS:
      show             Show all relay configrations
      service-block    Enable blocking for service-type actor
      manually-accept  Enable Manually accept follow-request
+     create-as-announce  Enable Announce activity instead of relay create activity (Not recommended)
 
 OPTIONS:
    --help, -h  show help
@@ -53,6 +54,7 @@ OPTIONS:
    $ sudo docker-compose exec server ar-cli config show
    Blocking for service-type actor :  true
    Manually accept follow-request :  false
+   Announce activity instead of relay create activity :  true
    ```
 
  - `service-block` - Service タイプの Actor の投稿を転送しないようにします。（所謂、 BOT ブロック）
@@ -88,6 +90,22 @@ OPTIONS:
    ```
    - 有効化 - `ar-cli config manually-accept`
    - 無効化 - `ar-cli config manually-accept -u`
+
+ - `create-as-announce` - Create Activity を転送する代わりに、投稿を Announce することでリレーを実現します。（未推奨）
+
+   ```bash
+   $ sudo docker-compose exec server ar-cli config create-as-announce -h
+   NAME:
+      Activity Relay Extarnal CLI config create-as-announce - Enable Announce activity instead of relay create activity (Not recommended)
+   USAGE:
+      Activity Relay Extarnal CLI config create-as-announce [command options] [arguments...]
+   
+   OPTIONS:
+      --undo, -u  Undo block
+   ```
+   - 有効化 - `ar-cli config create-as-announce`
+   - 無効化 - `ar-cli config create-as-announce -u`
+
 
    ※ 設定の適応には server の再起動が必要です。
 
