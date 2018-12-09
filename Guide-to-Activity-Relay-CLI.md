@@ -8,13 +8,13 @@ Docker Compose で運用されている場合、以下のようにして実行�
 ```bash
 $ sudo docker-compose exec server ar-cli -h
 NAME:
-   Activity Relay Extarnal CLI - Control Relay configration
+   Activity Relay Extarnal CLI - Configure Activity-Relay
 
 USAGE:
-   ar-cli [global options] command [command options] [arguments...]
+   cli.exe [global options] command [command options] [arguments...]
 
 VERSION:
-   0.0.2
+   0.2.0rc1
 
 COMMANDS:
      domain          Management domains
@@ -40,10 +40,12 @@ USAGE:
    Activity Relay Extarnal CLI config command [command options] [arguments...]
 
 COMMANDS:
-     show             Show all relay configrations
-     service-block    Enable blocking for service-type actor
-     manually-accept  Enable Manually accept follow-request
-     create-as-announce  Enable Announce activity instead of relay create activity (Not recommended)
+     show                Show all relay configrations
+     export              Export all relay information (json)
+     import              Import relay information (json)
+     service-block       Enable blocking for service-type actor
+     manually-accept     Enable manually accept follow-request
+     create-as-announce  Enable announce activity instead of relay create activity (Not recommend)
 
 OPTIONS:
    --help, -h  show help
@@ -52,10 +54,45 @@ OPTIONS:
  - `config show` 現在の設定を表示します。
    ```bash
    $ sudo docker-compose exec server ar-cli config show
-   Blocking for service-type actor :  true
+   Blocking for service-type actor :  false
    Manually accept follow-request :  false
-   Announce activity instead of relay create activity :  true
+   Announce activity instead of relay create activity :  false
    ```
+
+ - `config export` 現在の全登録情報を標準出力に出力します。（ `json` 形式）
+   ```bash
+   $ sudo docker-compose exec server ar-cli config export -h
+   NAME:
+      Activity Relay Extarnal CLI config export - Export all relay information (json)
+
+   USAGE:
+      Activity Relay Extarnal CLI config export [arguments...]
+   ```
+   - 全登録情報を標準出力に出力する
+
+      ```bash
+      $ sudo docker-compose exec server ar-cli config export
+      {"RedisClient":{},"relayConfig":{"blockService":false,"manuallyAccept":false,"createAsAnnounce":false},"limitedDomains":null,"blockedDomains":null,"subscriptions":null}
+      ```
+
+ - `config import` `json` 形式の登録情報をインポートします。
+   ```bash
+   $ sudo docker-compose exec server ar-cli import -h
+   NAME:
+      Activity Relay Extarnal CLI config import - Import relay information (json)
+
+   USAGE:
+      Activity Relay Extarnal CLI config import [command options] [arguments...]
+
+   OPTIONS:
+      --json value, -j value  json file path
+   ```
+   - `dump.json` をインポートする
+
+      ```bash
+      $ sudo docker-compose run --rm -it -v $(pwd)/dump.json:/dump.json server ar-cli config import --json /dump.json
+      ```
+
 
  - `service-block` - Service タイプの Actor の投稿を転送しないようにします。（所謂、 BOT ブロック）
 
