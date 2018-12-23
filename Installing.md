@@ -13,7 +13,7 @@
 1. リポジトリのクローン
 
 ```bash
-$ git clone https://github.com/yukimochi/Activity-Relay.git -b v0.1.1
+$ git clone https://github.com/yukimochi/Activity-Relay.git -b v0.2.0
 $ cd Activity-Relay
 ```
 
@@ -31,6 +31,8 @@ services:
   redis:
     restart: always
     image: redis:alpine
+    volumes:
+      - "./redis:/data"
 
   worker:
     build: .
@@ -70,13 +72,19 @@ services:
 - `RELAY_BIND` - リレーサーバの bind アドレス（普通は変更不要）
 - `REDIS_URL` - redis サーバのアドレス（普通は変更不要）
 
-また、 `server` ディレクティブに `ports` の項目を追加します。
+ `server` ディレクティブに `ports` の項目を追加します。
 ```docker-compose.yml
     ports:
       - 127.0.0.1:8080:8080
 ```
 
-4. docker イメージを取得し起動
+ `redis` ディレクティブに `volumes` の項目を追加します。
+```docker-compose.yml
+    volumes:
+      - "./redis:/data"
+```
+
+4. docker イメージをビルドし起動
 ```bash
 $ docker-compose up -d
 ```

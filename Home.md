@@ -6,17 +6,23 @@
 
 [![CircleCI](https://circleci.com/gh/yukimochi/Activity-Relay.svg?style=svg)](https://circleci.com/gh/yukimochi/Activity-Relay)
 [![codecov](https://codecov.io/gh/yukimochi/Activity-Relay/branch/master/graph/badge.svg)](https://codecov.io/gh/yukimochi/Activity-Relay)
+[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fyukimochi%2FActivity-Relay.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2Fyukimochi%2FActivity-Relay?ref=badge_shield)
 
 ![Powered by Ayame](https://media.yukimochi.jp/lab/join_relay/ayame.png)
 
 ## 導入
 
-[Docker によるインストール](./Install-Activity-Relay-in-Your-Server-(with-Docker))
+[Docker によるインストール](./Installing)
 
 ## 運用
 
-[リレーの設定をカスタマイズする](./Guide-to-Activity-Relay-CLI)
+[Activity-Relay CLI の利用](./CLI)
 
 ## 開発
 
 ## リソース
+
+## 支援
+
+[YUKIMOCHI's donation info](https://lab.yukimochi.jp/donation)
+[YUKIMOCHI's Patreon](https://www.patreon.com/yukimochi)
