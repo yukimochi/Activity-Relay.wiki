@@ -1,6 +1,6 @@
 # Activity Relay Server
 
-アップデートは[こちら](../Updating)
+アップデートは[こちら](./Updating)
 
 ## Docker によるインストール
 
