@@ -1,5 +1,7 @@
 # Activity Relay Server
 
+アップデートは[こちら](../Updating)
+
 ## Docker によるインストール
 
 ### 事前要件
