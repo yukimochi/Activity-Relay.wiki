@@ -16,6 +16,7 @@ Usage:
 Available Commands:
   list        List domain
   set         Set or unset domain as limited or blocked
+  unfollow    Send Unfollow request for given domains
 
 Flags:
   -h, --help   help for domain
@@ -55,3 +56,18 @@ Flags:
 ```
 
 有効化したいドメインを引数に指定します。（複数指定可能）
+
+#### `domain unfollow` - インスタンスにリレーのフォローを解除するようにリクエストします。
+
+```bash
+$ sudo docker-compose exec server ar-cli domain unfollow -h
+Send unfollow request for given domains.
+
+Usage:
+   domain unfollow [flags]
+
+Flags:
+  -h, --help   help for unfollow
+```
+
+フォロー解除をリクエストしたいドメインを引数に指定します。（複数指定可能）
