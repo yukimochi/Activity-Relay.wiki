@@ -11,7 +11,7 @@ $ git fetch --all
 2. 最新版の安定版にコードを置き換える
 
 ```bash
-$ git checkout v0.2.1
+$ git checkout v0.2.2
 ```
 
 3. 最新版の docker イメージをビルドする
