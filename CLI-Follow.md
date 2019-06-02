@@ -17,6 +17,7 @@ Available Commands:
   accept      Accept follow request
   list        List follow request
   reject      Reject follow request
+  update      Update actor object
 
 Flags:
   -h, --help   help for follow
@@ -55,7 +56,7 @@ Flags:
 #### `follow reject` フォローリクエストを棄却します。
 
 ```bash
-$ sudo docker-compose exec server ar-cli follow-request reject -h
+$ sudo docker-compose exec server ar-cli follow reject -h
 Reject follow request by domain.
 
 Usage:
@@ -67,3 +68,17 @@ Flags:
 ```
 
 棄却したいドメインを引数に指定します。（複数指定可能）
+
+#### `follow update` リレーユーザーのプロフィールを更新します。
+
+```bash
+$ sudo docker-compose exec server ar-cli follow update -h
+Update actor object for whole subscribers.
+
+Usage:
+   follow update [flags]
+
+Flags:
+  -h, --help   help for update
+
+```

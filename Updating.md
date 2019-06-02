@@ -8,23 +8,32 @@
 $ git fetch --all
 ```
 
-2. 最新版の安定版にコードを置き換える
+2. docker-compose.yml のバックアップ
 
 ```bash
-$ git checkout v0.2.2
+$ cp docker-compose.yml docker-compose.yml.bak
 ```
 
-3. 最新版の docker イメージをビルドする
+3. 最新版の安定版にコードを置き換える
+
+```bash
+$ git checkout v0.2.3
+```
+
+※ Version 0.2.2 以前からの更新の場合は， `git checkout docker-compose.yml` を行い変更点を一度取り消してください。
+また、[Docker によるインストール](./Installing) の手順3, 4を行って下さい。
+
+4. 最新版の docker イメージをビルドする
 ```bash
 $ docker-compose build
 ```
 
-4. 最新版の docker イメージで起動する
+5. 最新版の docker イメージで起動する
 ```bash
 $ docker-compose up -d
 ```
 
-5. 動作確認
+6. 動作確認
 
 server, worker のログにそれぞれ以下のように出力されます。
 

@@ -56,6 +56,7 @@ Usage:
 Available Commands:
   list        List domain
   set         Set or unset domain as limited or blocked
+  unfollow    Send Unfollow request for given domains
 
 Flags:
   -h, --help   help for domain
@@ -76,6 +77,7 @@ Available Commands:
   accept      Accept follow request
   list        List follow request
   reject      Reject follow request
+  update      Update actor object
 
 Flags:
   -h, --help   help for follow
