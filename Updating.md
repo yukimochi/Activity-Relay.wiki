@@ -17,7 +17,7 @@ $ cp docker-compose.yml docker-compose.yml.bak
 3. 最新版の安定版にコードを置き換える
 
 ```bash
-$ git checkout v0.2.3
+$ git checkout v0.2.4
 ```
 
 ※ Version 0.2.2 以前からの更新の場合は， `git checkout docker-compose.yml` を行い変更点を一度取り消してください。
