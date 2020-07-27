@@ -15,7 +15,7 @@
 1. リポジトリのクローン
 
 ```bash
-$ git clone https://github.com/yukimochi/Activity-Relay.git -b v0.2.7
+$ git clone https://github.com/yukimochi/Activity-Relay.git -b v0.2.8
 $ cd Activity-Relay
 ```
 
