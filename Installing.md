@@ -15,7 +15,7 @@
 1. リポジトリのクローン
 
 ```bash
-$ git clone https://github.com/yukimochi/Activity-Relay.git -b v0.2.8
+$ git clone https://github.com/yukimochi/Activity-Relay.git -b v0.2.9
 $ cd Activity-Relay
 ```
 
@@ -90,6 +90,7 @@ redis_url: redis://redis:6379
 relay_bind: 0.0.0.0:8080
 relay_domain: relay.toot.yukimochi.jp
 relay_servicename: YUKIMOCHI Toot Relay Service
+job_concurrency: 50
 # relay_summary: |
 
 # relay_icon: https://
