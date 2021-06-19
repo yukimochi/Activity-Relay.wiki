@@ -21,7 +21,7 @@ $ git checkout v0.2.9
 ```
 
 ※ Version 0.2.2 以前からの更新の場合は， `git checkout docker-compose.yml` を行い変更点を一度取り消してください。
-また、[Docker によるインストール](./Installing) の手順3, 4を行って下さい。
+また、[Docker によるインストール](Legacy-Installing) の手順3, 4を行って下さい。
 
 4. 最新版の docker イメージをビルドする
 ```bash

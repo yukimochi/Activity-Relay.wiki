@@ -12,13 +12,13 @@
 
 ## 導入
 
-[Docker によるインストール](./Installing)
+[Docker によるインストール](Legacy-Installing)
 
-[Docker によるアップデート](./Updating)
+[Docker によるアップデート](Legacy-Updating)
 
 ## 運用
 
-[Activity-Relay CLI の利用](./CLI)
+[Activity-Relay CLI の利用](Legacy-CLI)
 
 ## 開発
 
@@ -26,5 +26,5 @@
 
 ## 支援
 
-[YUKIMOCHI's donation info](https://lab.yukimochi.jp/donation)
-[YUKIMOCHI's Patreon](https://www.patreon.com/yukimochi)
+ - [YUKIMOCHI's donation info](https://lab.yukimochi.jp/donation)
+ - [YUKIMOCHI's Patreon](https://www.patreon.com/yukimochi)

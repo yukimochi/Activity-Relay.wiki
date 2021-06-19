@@ -22,7 +22,7 @@ Flags:
 Use " [command] --help" for more information about a command.
 ```
 
- - [Config コマンド](CLI-Config)
+ - [Config コマンド](Legacy-CLI-Config)
 
 ```bash
 $ sudo docker-compose exec server ar-cli config -h
@@ -44,7 +44,7 @@ Use " config [command] --help" for more information about a command.
 
 ```
 
- - [Domain コマンド](CLI-Domain)
+ - [Domain コマンド](Legacy-CLI-Domain)
 
 ```bash
 $ sudo docker-compose exec server ar-cli domain -h
@@ -64,7 +64,7 @@ Flags:
 Use " domain [command] --help" for more information about a command.
 ```
 
- - [Follow コマンド](CLI-Follow)
+ - [Follow コマンド](Legacy-CLI-Follow)
 
 ```bash
 $ sudo docker-compose exec server ar-cli follow -h

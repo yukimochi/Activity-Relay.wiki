@@ -1,6 +1,6 @@
 # Activity Relay Server
 
-アップデートは[こちら](./Updating)
+アップデートは[こちら](Legacy-Updating)
 
 ## Docker によるインストール
 
@@ -108,7 +108,7 @@ job_concurrency: 50
 - `relay_icon` - リレーアカウントのアイコン画像の URL
 - `relay_image` - リレーアカウントのヘッダー画像の URL
 
-**注** : 運用開始後に `relay_servicename`, `relay_summary`, `relay_icon`, `relay_image` を変更した場合、 [`ar-cli follow update`](./CLI-Follow) コマンドを実行します。
+**注** : 運用開始後に `relay_servicename`, `relay_summary`, `relay_icon`, `relay_image` を変更した場合、 [`ar-cli follow update`](Legacy-CLI-Follow) コマンドを実行します。
 
 5. docker イメージをビルドし起動
 ```bash
@@ -159,4 +159,4 @@ worker_1  | INFO: 2018/11/15 13:57:19 redis.go:101 [*] Waiting for messages. To 
 
 ## 次の手順
 
- - [リレーの設定をカスタマイズする](./CLI)
+ - [リレーの設定をカスタマイズする](Legacy-CLI)
