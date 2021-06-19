@@ -1,3 +1,4 @@
+* [[Home]]
 * [[Legacy]]
   * [[Legacy Installing]]
   * [[Legacy Updating]]
