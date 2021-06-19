@@ -1,0 +1,7 @@
+* [[Legacy]]
+  * [[Legacy Installing]]
+  * [[Legacy Updating]]
+  * [[Legacy CLI]]
+    * [[Legacy CLI-Config]]
+    * [[Legacy CLI-Domain]]
+    * [[Legacy CLI-Follow]]
