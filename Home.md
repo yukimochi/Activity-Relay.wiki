@@ -34,8 +34,8 @@ Thank you for your support.
 
 ### Monthly Donation
 
-**[My Doner List](https://relay.toot.yukimochi.jp#patreon-list)**
-  
+**[My Donator List](https://relay.toot.yukimochi.jp#patreon-list)**
+
 #### Donation Platform
  - [Patreon](https://www.patreon.com/yukimochi)
  - [pixiv fanbox](https://yukimochi.fanbox.cc)
