@@ -1,4 +1,6 @@
 * [[Home]]
+  * [[00. Build]]
+  * [[01. Install]]
 * [[Legacy]]
   * [[Legacy Installing]]
   * [[Legacy Updating]]
