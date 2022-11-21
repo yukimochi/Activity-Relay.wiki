@@ -6,7 +6,7 @@
 [![codecov](https://codecov.io/gh/yukimochi/Activity-Relay/branch/master/graph/badge.svg)](https://codecov.io/gh/yukimochi/Activity-Relay)
 [![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fyukimochi%2FActivity-Relay.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2Fyukimochi%2FActivity-Relay?ref=badge_shield)
 
-![Powered by Ayame](https://media.yukimochi.jp/lab/relay/ayame.png)
+![Powered by Ayame](https://raw.githubusercontent.com/yukimochi/Activity-Relay/master/docs/ayame.png)
 
 ## Packages
 
