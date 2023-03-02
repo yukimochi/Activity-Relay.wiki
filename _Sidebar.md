@@ -5,3 +5,4 @@
     * [[02-1. Control config]]
     * [[02-2. Control domain]]
     * [[02-3. Control follow]]
+  * [[03. Upgrade guide]]
