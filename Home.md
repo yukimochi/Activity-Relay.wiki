@@ -25,6 +25,16 @@
 1. [Install Relay](01.-Install)
 1. [Management Relay](02.-Control)
 
+## How to Use Relay (for Relay Customers)
+
+### Mastodon, Misskey and their forks
+
+Subscribe this inbox `https://<your-relay-server-address>/inbox`
+
+### Pleroma and their forks
+
+Follow this actor `https://<your-relay-server-address>/actor`
+
 ## License
 
 GNU AFFERO GENERAL PUBLIC LICENSE
