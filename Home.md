@@ -17,19 +17,19 @@
 
 ## Requirements
 
- - [Redis](https://github.com/antirez/redis)
+ - [Redis](https://github.com/redis/redis)
 
 ## Build and Install
 
 1. [Build from source](00.-Build)
 1. [Install Relay](01.-Install)
-1. [Management Relay](02.-Control)
+1. [Manage Relay](02.-Control)
 
 ## How to Use Relay (for Relay Customers)
 
 ### Mastodon, Misskey and their forks
 
-Subscribe this inbox `https://<your-relay-server-address>/inbox`
+Subscribe to this inbox `https://<your-relay-server-address>/inbox`
 
 ### Pleroma and their forks
 
